@@ -1,10 +1,10 @@
 {
  "updatedAt": "2026-12-16",
  "source": "official sporttery api gameNo=350133",
- "totalDraws": 1122,
- "dataRange": "23268 - 26335",
- "dateRange": "2023-10-09 ~ 2026-12-15",
- "latest": "26335",
+ "totalDraws": 1123,
+ "dataRange": "23268 - 26336",
+ "dateRange": "2023-10-09 ~ 2026-12-16",
+ "latest": "26336",
  "draws": [
   {
    "num": "23268",
@@ -12346,6 +12346,17 @@
     9,
     0,
     8
+   ]
+  },
+  {
+   "num": "26336",
+   "date": "2026-12-16",
+   "digits": [
+    8,
+    2,
+    0,
+    7,
+    1
    ]
   }
  ]

@@ -82,8 +82,9 @@ def main():
         r = hits_of(rec, actual)
         rec.update(r, actualDigits=actual, verified=True)
         for k in ("1", "2", "3"):
+            key = "mainHits" if k == "1" else f"top{k}Hits"
             perf["levels"][k]["positionsTotal"] += 5
-            perf["levels"][k]["positionsHit"] += r[f"top{k}Hits"]
+            perf["levels"][k]["positionsHit"] += r[key]
         perf["tickets"]["total"] += 1
         perf["tickets"]["fullHit"] += int(r["exactHit"])
         perf["tickets"]["zeroHitTop1"] += int(r["mainHits"] == 0)
