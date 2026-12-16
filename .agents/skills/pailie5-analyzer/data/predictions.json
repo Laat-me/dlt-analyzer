@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-10-10",
+ "updatedAt": "2026-12-16",
  "records": [
   {
    "id": 1,
@@ -333,7 +333,7 @@
    "id": 5,
    "predictedAt": "2026-10-10",
    "targetDrawNum": "26269",
-   "verified": false,
+   "verified": true,
    "model": "K_prob_ensemble",
    "algorithm": "K_prob_ensemble",
    "predictedDigits": [
@@ -474,7 +474,18 @@
     3
    ],
    "crowdPenaltyScore": 0,
-   "note": "同步50期(26219-26268)后首推; 50期样本外验证K top2=24.0%回落至300期窗口20.6%(噪声区间), 概率校准mean p=0.10≈均匀, 维持K_prob_ensemble"
+   "note": "同步50期(26219-26268)后首推; 50期样本外验证K top2=24.0%回落至300期窗口20.6%(噪声区间), 概率校准mean p=0.10≈均匀, 维持K_prob_ensemble",
+   "actualDigits": [
+    0,
+    6,
+    7,
+    4,
+    0
+   ],
+   "positionHits": 1,
+   "top2Hits": 1,
+   "exactHit": false,
+   "review": "补验(2026-12-16): 主推1/5, top2 1/5; 实际0 6 7 4 0"
   }
  ]
 }
