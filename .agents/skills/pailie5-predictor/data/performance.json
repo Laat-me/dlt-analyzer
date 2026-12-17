@@ -1,25 +1,25 @@
 {
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "algorithm": "K_prob_ensemble",
  "levels": {
   "1": {
-   "positionsTotal": 5,
-   "positionsHit": 0,
+   "positionsTotal": 10,
+   "positionsHit": 1,
    "expectedRate": 0.1
   },
   "2": {
-   "positionsTotal": 5,
-   "positionsHit": 0,
+   "positionsTotal": 10,
+   "positionsHit": 1,
    "expectedRate": 0.2
   },
   "3": {
-   "positionsTotal": 5,
-   "positionsHit": 2,
+   "positionsTotal": 10,
+   "positionsHit": 3,
    "expectedRate": 0.30000000000000004
   }
  },
  "tickets": {
-  "total": 1,
+  "total": 2,
   "fullHit": 0,
   "zeroHitTop1": 1
  }
