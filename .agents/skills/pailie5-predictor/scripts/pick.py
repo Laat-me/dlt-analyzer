@@ -81,7 +81,11 @@ def main():
         if rec.get("verified") or rec["targetDrawNum"] not in by_num:
             continue
         actual = by_num[rec["targetDrawNum"]]
-        r = hits_of(rec, actual)
+        try:
+            r = hits_of(rec, actual)
+        except (IndexError, KeyError, TypeError) as e:
+            print(f"  {rec['targetDrawNum']} 期: 记录结构异常跳过自动验证 ({e}), 请人工修复后重跑")
+            continue
         rec.update(r, actualDigits=actual, verified=True)
         for k in ("1", "2", "3"):
             key = "mainHits" if k == "1" else f"top{k}Hits"
