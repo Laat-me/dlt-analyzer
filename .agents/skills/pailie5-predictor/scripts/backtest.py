@@ -8,9 +8,11 @@ import json, math, pathlib, argparse
 
 BASE = pathlib.Path(__file__).resolve().parent.parent / "data"
 GAMMA, ALPHA, MARKOV_W = 0.995, 1.0, 0.35
+HIST_WINDOW = 30  # 2026-12-18 变更: 近30期窗口; --hist-window 9999 = 旧全历史口径对照
 
 
 def k_probs(H, pos):
+    H = H[-HIST_WINDOW:]
     n = len(H)
     cnt = [0.0] * 10
     for dg in H:
@@ -40,7 +42,12 @@ def k_probs(H, pos):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--window", type=int, default=100)
+    ap.add_argument("--hist-window", type=int, default=None,
+                    help="统计用历史窗口(默认取 HIST_WINDOW=30); 9999=全历史旧口径对照")
     args = ap.parse_args()
+    global HIST_WINDOW
+    if args.hist_window is not None:
+        HIST_WINDOW = args.hist_window
 
     doc = json.loads((BASE / "draws.json").read_text())
     H = [d["digits"] for d in doc["draws"]]

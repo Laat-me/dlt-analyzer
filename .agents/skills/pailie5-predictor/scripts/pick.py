@@ -9,6 +9,7 @@ import json, pathlib, datetime
 
 BASE = pathlib.Path(__file__).resolve().parent.parent / "data"
 GAMMA, ALPHA, MARKOV_W = 0.995, 1.0, 0.35  # 与 2026-10-10 样本外验证版本一致
+HIST_WINDOW = 30  # 2026-12-18 用户指令: 统计仅用最近30期(旧全历史版见 CHANGELOG 2026-12-18)
 
 
 def load(name):
@@ -21,6 +22,7 @@ def save(name, obj):
 
 # ---- K_prob_ensemble (规范见 SKILL.md, 禁止改动参数前不写 CHANGELOG) ----
 def k_probs(H, pos):
+    H = H[-HIST_WINDOW:]  # 近30期窗口
     n = len(H)
     cnt = [0.0] * 10
     for dg in H:
@@ -91,8 +93,18 @@ def main():
         print(f"  {rec['targetDrawNum']} 期: 主推 {r['mainHits']}/5 | Top-2 {r['top2Hits']}/5 | "
               f"Top-3 {r['top3Hits']}/5  (期望 0.5/1.0/1.5){'  ★全中!' if r['exactHit'] else ''}")
 
-    # ---- 2. 下期阶梯预测 ----
+    # ---- 2. 下期阶梯预测 (同期待预测已存在则不重复生成) ----
     target = str(int(doc["latest"]) + 1)
+    pending = [r for r in pred_doc["records"]
+               if r["targetDrawNum"] == target and not r.get("verified")]
+    if pending:
+        r = pending[-1]
+        print(f"\n== {target} 期命中阶梯预测 (已有待验记录 id={r['id']}, 不重复生成) ==")
+        print("主推 (10%/位, 全中0.001%):  " + " ".join(str(d) for d in r["predictedDigits"]))
+        print("Top-2  (20%/位, 全中0.032%): " + " ".join("/".join(str(d) for d in t) for t in r["top2"]))
+        print("Top-3  (30%/位, 全中0.243%): " + " ".join("/".join(str(d) for d in t) for t in r["top3"]))
+        return
+
     probs = [k_probs(H, p) for p in range(5)]
     ladders = [[rank(probs[p])[:int(k)] for p in range(5)] for k in ("1", "2", "3")]
 

@@ -42,13 +42,14 @@ description: >
 
 ## 算法实现规范（scripts/ 为唯一权威实现，禁止另行口算）
 
-当前主算法 **K_prob_ensemble**，参数与实现细节如下（与 2026-10-10 样本外验证版本一致）：
+当前主算法 **K_prob_ensemble**，参数与实现细节如下（2026-12-18 起统计窗口为**最近30期**，旧全历史版见 CHANGELOG）：
 
 ```text
-H_dirichlet_positional: p = (count + 1.0) / (n + 10.0)          # alpha=1.0
-I_recency_eb:           w_d = Σ gamma^age, gamma=0.995          # age=0 为最新一期
+统计窗口: 仅用最近 30 期开奖数据（所有分量共用）
+H_dirichlet_positional: p = (count + 1.0) / (n + 10.0)          # alpha=1.0, n=30
+I_recency_eb:           w_d = Σ gamma^age, gamma=0.995          # age=0 为最新一期, 窗口30期内权重0.86~1.0
                         p = (w_d + 1.0) / (Σw + 10.0)
-J_markov_mixed:         转移计数≥5: p_mk = (c+1)/(tot+10)；否则 p_mk = 0.1
+J_markov_mixed:         窗口内转移计数≥5: p_mk = (c+1)/(tot+10)；否则 p_mk = 0.1
                         p = 0.35*p_mk + 0.65*p_dirichlet        # markovWeight=0.35
 K_prob_ensemble:        三者等权算术平均
 排序规则:               分数降序，同分取数字较小者（保证可复现）
